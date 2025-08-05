@@ -1,0 +1,59 @@
+﻿@model MVCWithLINQ.Models.Student
+
+@{
+    ViewBag.Title = "Add Student";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-success text-white text-center">
+            <h2>Add New Student</h2>
+        </div>
+
+        <div class="card-body">
+            @using (Html.BeginForm("AddStudent", "Student", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    @Html.LabelFor(S => S.Sid, htmlAttributes: new { @class = "form-label" })
+                    @Html.TextBoxFor(S => S.Sid, new { @class = "form-control", placeholder = "Enter Student ID" })
+                    @Html.ValidationMessageFor(S => S.Sid, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(S => S.Name, htmlAttributes: new { @class = "form-label" })
+                    @Html.TextBoxFor(S => S.Name, new { @class = "form-control", placeholder = "Enter Name" })
+                    @Html.ValidationMessageFor(S => S.Name, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(S => S.Class, htmlAttributes: new { @class = "form-label" })
+                    @Html.TextBoxFor(S => S.Class, new { @class = "form-control", placeholder = "Enter Class" })
+                    @Html.ValidationMessageFor(S => S.Class, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(S => S.Fees, htmlAttributes: new { @class = "form-label" })
+                    @Html.TextBoxFor(S => S.Fees, new { @class = "form-control", placeholder = "Enter Fees" })
+                    @Html.ValidationMessageFor(S => S.Fees, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.Label("Photo", htmlAttributes: new { @class = "form-label" })
+
+                    <!-- Always show default image before upload -->
+                    <img src="@Url.Content("~/Uploads/Person Logo.png")" alt="Default Image" class="img-thumbnail mb-2" style="max-width: 150px;" />
+
+                    <input type="file" name="selectedFile" class="form-control" />
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <input type="submit" value="Save" class="btn btn-success" />
+                    <input type="reset" value="Reset" class="btn btn-secondary" />
+                    @Html.ActionLink("Back to Student List", "DisplayStudents", null, new { @class = "btn btn-outline-primary" })
+                </div>
+            }
+        </div>
+    </div>
+</div>

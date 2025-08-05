@@ -1,0 +1,50 @@
+﻿@model MVCWithLINQ.Models.Student
+
+@{
+    ViewBag.Title = "Edit Student";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-success text-white text-center">
+            <h2>Edit Student</h2>
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm("UpdateStudent", "Student", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    @Html.LabelFor(S => S.Sid, htmlAttributes: new { @class = "form-label" })
+                    @Html.TextBoxFor(S => S.Sid, new { @class = "form-control", @readonly = "readonly" })  <!-- Usually ID is not editable -->
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(S => S.Name, htmlAttributes: new { @class = "form-label" })
+                    @Html.TextBoxFor(S => S.Name, new { @class = "form-control" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(S => S.Class, htmlAttributes: new { @class = "form-label" })
+                    @Html.TextBoxFor(S => S.Class, new { @class = "form-control" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(S => S.Fees, htmlAttributes: new { @class = "form-label" })
+                    @Html.TextBoxFor(S => S.Fees, new { @class = "form-control" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.Label("Current Photo", htmlAttributes: new { @class = "form-label d-block" })
+                    <img src="@Url.Content("~/Uploads/" + Model.Photo)" height="80" width="80" class="img-thumbnail mb-2" alt="No Image" />
+                    <input type="file" name="selectedFile" class="form-control" />
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <input type="submit" value="Update" class="btn btn-success" />
+                    @Html.ActionLink("Cancel", "DisplayStudents", null, new { @class = "btn btn-outline-secondary" })
+                </div>
+            }
+        </div>
+    </div>
+</div>
